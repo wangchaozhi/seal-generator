@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="sealBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0544F" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+    <linearGradient id="sealGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#sealBg)" />
+  <rect x="8" y="8" width="240" height="120" rx="56" fill="url(#sealGlow)" />
+  <!-- Outer Seal Ring -->
+  <circle cx="128" cy="128" r="76" fill="none" stroke="#FFFFFF" stroke-width="10" />
+  <!-- Inner Fine Ring -->
+  <circle cx="128" cy="128" r="60" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.85" />
+  <!-- Decorative Arc Dots representing circular seal text -->
+  <g fill="#FFFFFF" fill-opacity="0.9">
+    <circle cx="128" cy="79" r="4" />
+    <circle cx="101" cy="87" r="4" />
+    <circle cx="155" cy="87" r="4" />
+    <circle cx="83" cy="109" r="4" />
+    <circle cx="173" cy="109" r="4" />
+  </g>
+  <!-- Center Five-Pointed Star -->
+  <polygon
+    points="128,96 136.8,116.8 159.4,118.8 142.2,133.6 147.4,155.8 128,144 108.6,155.8 113.8,133.6 96.6,118.8 119.2,116.8"
+    fill="#FFFFFF"
+  />
+  <!-- Bottom Seal Bar -->
+  <rect x="102" y="168" width="52" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.92" />
+</svg>

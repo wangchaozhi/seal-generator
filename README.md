@@ -1,45 +1,60 @@
-# 印章生成平台 V2
+<div align="center">
 
-可运行的 React + TypeScript + Go 印章编辑与商业导出平台，覆盖产品文档定义的 M1–M4。
+<img src="docs/logo.svg" width="96" height="96" alt="seal-generator Logo" />
 
-## 已实现
+# Seal Generator V2
 
-- 完整 SealConfig v2 编辑器：圆/椭圆/方章、六类文字/中心图片图层、边框高级参数、五种确定性纹理、模板、本地草稿与 40 步撤销重做。
-- 本地 SVG/PNG 预览导出；Go 严格校验并渲染正式 SVG；Node Worker 使用 resvg + sharp 生成 PNG、重编码上传图片并移除元数据。
-- 邮箱注册/登录、QQ/微信/GitHub/Google OAuth 快捷登录、PBKDF2 密码哈希、持久化 HttpOnly 会话、设备查看/吊销、管理员 TOTP。
-- 云配置、异步生成历史、幂等任务、私有对象存储、120 秒单次下载令牌。
-- 固定服务端价格、支付回调 HMAC 验签/金额校验/幂等、单次解锁、VIP、退款与发票流程。
-- 用户/订单/任务/退款/发票/模板/字体/纹理/审计后台；VIP 资源配置按服务端权益过滤。
-- PostgreSQL 业务状态、Redis 分布式队列与路由限流；无外部依赖时自动使用原子 JSON 文件和本地队列。
-- Origin/CSRF 防护、CORS 白名单、CSP 上报、上传真实类型/大小/像素/重编码校验、对象级鉴权、API no-store、Prometheus 指标。
+**A full-stack digital seal design & commercial export platform with React, TypeScript, and Go.**
 
-## 本地开发
+[![Release](https://img.shields.io/github/v/release/wangchaozhi/seal-generator?color=007aff&label=Release)](https://github.com/wangchaozhi/seal-generator/releases)
+[![Stars](https://img.shields.io/github/stars/wangchaozhi/seal-generator?style=flat&color=f59e0b)](https://github.com/wangchaozhi/seal-generator/stargazers)
+
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+
+[Download Latest](https://github.com/wangchaozhi/seal-generator/releases/latest)
+
+</div>
+
+A production-ready React + TypeScript + Go digital seal editing and commercial export platform covering product milestones M1–M4.
+
+## Features
+
+- **Full SealConfig v2 Editor**: Circular, elliptical, and square seals; 6 text/center-image layer types; advanced border parameters; 5 deterministic distress textures; templates; local drafts; and 40-step undo/redo.
+- **Preview & Authoritative Rendering**: Local SVG/PNG preview export; strict Go server-side validation and authoritative SVG rendering; Node Worker powered by `resvg` + `sharp` for PNG rendering, image upload re-encoding, and metadata stripping.
+- **Authentication & Security**: Email registration/login, QQ/WeChat/GitHub/Google OAuth sign-in, PBKDF2 password hashing, persistent HttpOnly sessions, active device inspection/revocation, and Admin TOTP MFA.
+- **Cloud Storage & Async Jobs**: Cloud-saved configurations, asynchronous generation history, idempotent tasks, private object storage, and 120-second single-use download tokens.
+- **Payments & Billing**: Server-fixed pricing, HMAC signature verification / amount check / idempotency on payment callbacks, single-item unlock, VIP subscriptions, refunds, and invoicing workflows.
+- **Admin Console**: Management panels for users, orders, jobs, refunds, invoices, templates, fonts, textures, and audit logs; VIP resource catalogs filtered by server-side entitlements.
+- **Flexible Persistence**: PostgreSQL for business state and Redis for distributed queues & route rate limiting; automatically falls back to atomic JSON files and an in-process queue when external dependencies are omitted.
+- **Hardened Defenses**: Origin/CSRF protection, CORS allowlist, CSP reporting, strict upload MIME/size/pixel/re-encoding validation, object-level authorization, `no-store` API headers, and Prometheus metrics.
+
+## Local Development
 
 ```bash
 cp .env.example .env
 make test
-make dev            # 一键启动 API、Worker、Web；Ctrl+C 全部停止
+make dev            # Starts API, Worker, and Web together; Ctrl+C stops all
 ```
 
-也可直接执行 `./scripts/start-dev.sh`。日志与 PID 写入忽略目录 `tmp/dev`；设置 `OPEN_BROWSER=true` 可在就绪后自动打开浏览器。单独调试某个服务时仍可使用 `make dev-api`、`make dev-worker` 或 `make dev-web`。
+You can also run `./scripts/start-dev.sh` directly. Logs and PIDs are written to the ignored `tmp/dev` directory; set `OPEN_BROWSER=true` to automatically open the browser once ready. To debug an individual service, use `make dev-api`, `make dev-worker`, or `make dev-web`.
 
-不设置 `APP_DATABASE_URL` / `APP_REDIS_URL` 时，API 使用 `apps/api/tmp/data` 下的本地持久化，适合零依赖开发。
+When `APP_DATABASE_URL` / `APP_REDIS_URL` are unset, the API stores data locally under `apps/api/tmp/data` for zero-dependency development.
 
-## 完整容器栈
+## Full Container Stack
 
 ```bash
 docker compose up -d --build
 BASE_URL=http://localhost:8080 ./scripts/smoke-test.sh
 ```
 
-Web 入口为 `http://localhost:8088`。Compose 会启动 PostgreSQL、迁移、Redis、API、PNG Worker 和 Nginx Web。
+The Web entry point is `http://localhost:8088`. Compose launches PostgreSQL, migrations, Redis, API, PNG Worker, and Nginx Web.
 
-生产环境必须设置强随机 `APP_PAYMENT_CALLBACK_SECRET`、Base32 `APP_ADMIN_MFA_SECRET`，关闭支付模拟并由 TLS 入口代理服务。部署与恢复步骤见 [deployment.md](docs/operations/deployment.md)，上线门禁见 [acceptance.md](docs/operations/acceptance.md)，接口契约见 [openapi.yaml](docs/contracts/openapi.yaml)。
+In production, you must configure a strong random `APP_PAYMENT_CALLBACK_SECRET` and a Base32 `APP_ADMIN_MFA_SECRET`, disable payment simulation, and serve behind a TLS-terminating proxy. See [deployment.md](docs/operations/deployment.md) for deployment and recovery steps, [acceptance.md](docs/operations/acceptance.md) for launch gates, and [openapi.yaml](docs/contracts/openapi.yaml) for the API contract.
 
-## 发布版本
+## Releases
 
-在 `main` 中的提交上创建语义化版本标签（例如 `v2.1.0`）并推送后，Release CI 会执行全量测试，生成 API 跨平台二进制、Web 与部署压缩包、SHA-256 校验和及构建来源证明，同时发布三套多架构 GHCR 镜像并创建 GitHub Release。预发布标签可使用 `v2.1.0-rc.1`。
+Pushing a semantic version tag on `main` (e.g., `v2.1.0`) triggers the Release CI to run the full test suite, build cross-platform API binaries, package Web and deployment archives with SHA-256 checksums and build provenance attestations, publish three multi-architecture GHCR container images, and create a GitHub Release. Pre-release tags such as `v2.1.0-rc.1` are also supported.
 
-## 安全边界
+## Security Boundary
 
-浏览器弱阻吓不是安全边界。无水印权限、价格、字体/资源许可、上传处理、正式渲染、私有文件与下载消费均由后端重新计算。完整商业字体不得放入 `apps/web/public` 或任何公开静态目录。
+Client-side deterrents in the browser are not a security boundary. Watermark-free entitlements, pricing, font/asset licensing, upload processing, authoritative rendering, private file access, and download consumption are all recomputed and enforced on the backend. Full commercial fonts must never be placed in `apps/web/public` or any publicly served static directory.

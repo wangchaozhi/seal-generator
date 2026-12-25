@@ -4,6 +4,10 @@
 
 # 印章生成平台 V2
 
+<p align="center">
+  <img src="docs/cover.png" alt="seal-generator cover" width="800" />
+</p>
+
 **基于 React + TypeScript + Go 的全栈印章在线编辑与商业导出平台。**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/seal-generator?color=007aff&label=Release)](https://github.com/wangchaozhi/seal-generator/releases)

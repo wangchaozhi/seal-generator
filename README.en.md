@@ -4,6 +4,10 @@
 
 # Seal Generator V2
 
+<p align="center">
+  <img src="docs/cover.png" alt="seal-generator cover" width="800" />
+</p>
+
 **A full-stack digital seal design & commercial export platform with React, TypeScript, and Go.**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/seal-generator?color=007aff&label=Release)](https://github.com/wangchaozhi/seal-generator/releases)
